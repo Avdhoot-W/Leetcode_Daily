@@ -1,29 +1,24 @@
 class Solution {
     public int majorityElement(int[] nums) {
-     int count = 1;
-     int n = (nums.length - 1) / 2;
-      HashMap<Integer, Integer> hm = new HashMap<>();
-      for(int i = 0;i < nums.length; i++){
-        if(!hm.containsKey(nums[i])){
-            hm.put(nums[i],count);
-        }else{
-            hm.put(nums[i],hm.get(nums[i]) + 1);
-        }
-      }
-    
+        HashMap<Integer, Integer> map = new HashMap<>();
+        int cnt = nums.length / 2;
         for(int i = 0; i < nums.length; i++){
-            if(hm.get(nums[i]) > n ){
-               
+            if(map.containsKey(nums[i])){
+                map.put(nums[i], map.get(nums[i])+1);
+            }
+            else{
+                map.put(nums[i],1);
+            }
+            
+        }
+        for(int i = 0; i < nums.length; i++){
+            if(map.get(nums[i]) > cnt){
+                System.out.println(map.get(nums[i]));
                 return nums[i];
             }
         }
 
-
-        return 0;
-
-
-
+        return cnt;
+        
     }
-
-}   
-
+}
